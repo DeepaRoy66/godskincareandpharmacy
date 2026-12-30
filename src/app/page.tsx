@@ -26,7 +26,7 @@ export default function HomePage() {
       <BrandMarquee />
       <CategoryGrid categories={categories} />
 
-      <section className="bg-cream/45 py-20 sm:py-28">
+      <section className="bg-white py-20 sm:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow="Pharmacist-approved edit"

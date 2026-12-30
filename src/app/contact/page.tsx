@@ -21,7 +21,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-forest/8 bg-cream/65 pb-14 pt-8 sm:pb-16 sm:pt-10">
+      <section className="relative overflow-hidden border-b border-forest/8 bg-white pb-14 pt-8 sm:pb-16 sm:pt-10">
         <div
           className="pointer-events-none absolute -left-20 top-0 size-[26rem] rounded-full bg-mist/80 blur-3xl"
           aria-hidden="true"

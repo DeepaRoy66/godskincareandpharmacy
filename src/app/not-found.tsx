@@ -3,7 +3,7 @@ import { ArrowRight, Compass } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden bg-cream/60">
+    <section className="relative overflow-hidden bg-white">
       <div
         className="pointer-events-none absolute -right-24 top-0 size-[30rem] rounded-full bg-mist/80 blur-3xl"
         aria-hidden="true"

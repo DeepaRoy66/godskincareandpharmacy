@@ -92,7 +92,7 @@ export function Navbar() {
       {/* Main navigation */}
       <div
         className={cn(
-          "relative z-10 border-b border-brand/10 bg-white text-forest transition-shadow duration-500",
+          "relative z-10 border-b border-brand/10 bg-brand-soft text-forest transition-shadow duration-500",
           scrolled ? "shadow-[0_18px_40px_-28px_rgba(232,118,45,0.45)]" : "",
         )}
       >
@@ -122,7 +122,7 @@ export function Navbar() {
               onClick={() => setSearchOpen((open) => !open)}
               aria-label={searchOpen ? "Close search" : "Search products"}
               aria-expanded={searchOpen}
-              className="grid size-10 place-items-center rounded-full text-forest transition hover:bg-brand-soft hover:text-brand"
+              className="grid size-10 place-items-center rounded-full text-forest transition hover:bg-brand/10 hover:text-brand"
             >
               {searchOpen ? <X className="size-[1.15rem]" aria-hidden="true" /> : <Search className="size-[1.15rem]" aria-hidden="true" />}
             </button>
@@ -131,7 +131,7 @@ export function Navbar() {
               type="button"
               onClick={openCart}
               aria-label={`Open shopping bag${hydrated && count > 0 ? `, ${count} ${count === 1 ? "item" : "items"}` : ""}`}
-              className="relative grid size-10 place-items-center rounded-full text-forest transition hover:bg-brand-soft hover:text-brand"
+              className="relative grid size-10 place-items-center rounded-full text-forest transition hover:bg-brand/10 hover:text-brand"
             >
               <ShoppingBag className="size-[1.15rem]" aria-hidden="true" />
               {hydrated && count > 0 ? (
@@ -150,7 +150,7 @@ export function Navbar() {
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
               aria-expanded={menuOpen}
-              className="grid size-10 place-items-center rounded-full text-forest transition hover:bg-brand-soft hover:text-brand lg:hidden"
+              className="grid size-10 place-items-center rounded-full text-forest transition hover:bg-brand/10 hover:text-brand lg:hidden"
             >
               <Menu className="size-[1.3rem]" aria-hidden="true" />
             </button>
@@ -160,7 +160,7 @@ export function Navbar() {
         {/* Search panel */}
         <div
           className={cn(
-            "absolute inset-x-0 top-full origin-top border-b border-brand/10 bg-white/95 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            "absolute inset-x-0 top-full origin-top border-b border-brand/10 bg-brand-soft/95 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]",
             searchOpen
               ? "pointer-events-auto translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-3 opacity-0",
@@ -214,12 +214,12 @@ export function Navbar() {
       {/* Mobile menu */}
       <div
         className={cn(
-          "fixed inset-0 z-[95] flex flex-col bg-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden",
+          "fixed inset-0 z-[95] flex flex-col bg-paper transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden",
           menuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-4 opacity-0",
         )}
         aria-hidden={!menuOpen}
       >
-        <div className="flex h-[4.6rem] shrink-0 items-center justify-between border-b border-brand/10 bg-white px-5 text-forest">
+        <div className="flex h-[4.6rem] shrink-0 items-center justify-between border-b border-brand/10 bg-brand-soft px-5 text-forest">
           <Logo />
           <button
             type="button"

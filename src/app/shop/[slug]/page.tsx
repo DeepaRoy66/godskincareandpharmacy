@@ -80,7 +80,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <div className="border-b border-forest/8 bg-cream/50">
+      <div className="border-b border-forest/8 bg-white">
         <div className="container-x flex flex-wrap items-center gap-1.5 py-4 text-xs font-semibold text-ink/45">
           <Link href="/" className="transition hover:text-forest">
             Home
@@ -305,7 +305,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       {/* Related */}
       {related.length > 0 ? (
-        <section className="border-t border-forest/8 bg-cream/40 py-16 sm:py-20">
+        <section className="border-t border-forest/8 bg-white py-16 sm:py-20">
           <div className="container-x">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>

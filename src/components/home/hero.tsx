@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Leaf, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Leaf, MapPin, Sparkles } from "lucide-react";
 import { Parallax } from "@/components/ui/parallax";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -13,46 +13,51 @@ const stats = [
 
 const trustPoints = ["100% authentic products", "Pharmacist-led guidance", "Free skin consultation"];
 
+const founder = {
+  name: "Avinash Tiwary",
+  role: "Founder & Owner",
+  established: "Est. 2083",
+};
+
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-cream/70 pb-14 pt-10 sm:pt-14 lg:pb-24 lg:pt-16">
+    <section className="relative overflow-hidden bg-white pb-14 pt-10 sm:pt-14 lg:pb-24 lg:pt-16">
       {/* Ambient decoration */}
       <div
-        className="pointer-events-none absolute -left-40 top-10 size-[32rem] rounded-full bg-mist/80 blur-3xl"
+        className="pointer-events-none absolute -left-40 top-10 size-[32rem] rounded-full bg-mist/55 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-24 top-1/3 size-[26rem] rounded-full bg-[#efdcc4]/60 blur-3xl"
+        className="pointer-events-none absolute -right-24 top-1/3 size-[26rem] rounded-full bg-[#efdcc4]/40 blur-3xl"
         aria-hidden="true"
       />
-      <div
-        className="text-stroke-forest pointer-events-none absolute -right-8 top-16 hidden select-none font-display text-[24vw] leading-none opacity-50 xl:block"
-        aria-hidden="true"
-      >
-        GOD
-      </div>
+      <Parallax speed={90} className="pointer-events-none absolute -right-8 top-16 hidden select-none xl:block">
+        <div className="text-stroke-forest font-display text-[24vw] leading-none opacity-50" aria-hidden="true">
+          GOD
+        </div>
+      </Parallax>
 
       <div className="container-x relative grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-8">
         {/* Copy */}
-        <div className="lg:col-span-7 lg:pr-8">
+        <Parallax speed={26} className="lg:col-span-7 lg:pr-8">
           <Reveal>
             <span className="inline-flex items-center gap-2.5 rounded-full border border-forest/12 bg-paper/70 py-1.5 pl-2 pr-4 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-forest">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-forest px-2.5 py-1 text-[0.6rem] tracking-[0.12em] text-cream">
                 <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
                 Janakpur
               </span>
-              The first skincare pharmacy in Madhesh
+              Trusted skincare pharmacy since 2083
             </span>
           </Reveal>
 
           <Reveal delay={90}>
-            <h1 className="mt-7 font-display text-[clamp(3.6rem,7.8vw,7.6rem)] leading-[0.87] tracking-[-0.035em] text-forest">
-              A higher
+            <h1 className="mt-7 font-display text-[clamp(2.9rem,6.3vw,6.2rem)] leading-[0.9] tracking-[-0.035em] text-forest">
+              Madhesh First
               <br />
-              standard of
+              Skincare
               <br />
               <span className="relative inline-block italic text-moss">
-                skin &amp; self-care.
+                Pharmacy.
                 <svg
                   viewBox="0 0 420 18"
                   fill="none"
@@ -117,7 +122,7 @@ export function Hero() {
               ))}
             </dl>
           </Reveal>
-        </div>
+        </Parallax>
 
         {/* Visual */}
         <div className="lg:col-span-5">
@@ -128,40 +133,27 @@ export function Hero() {
                   className="absolute -inset-4 -z-10 rounded-[17rem_17rem_3rem_3rem] border border-forest/10"
                   aria-hidden="true"
                 />
-                <Parallax speed={-26}>
-                  <div className="arch relative aspect-[4/5] overflow-hidden bg-sand shadow-soft">
+                <div className="arch relative aspect-[4/5] overflow-hidden bg-sand shadow-soft">
+                  <Parallax speed={-72} className="absolute -inset-y-[15%] inset-x-0">
                     <Image
                       src="/images/hero-skincare.webp"
                       alt="Amber serum bottles, a ceramic moisturiser jar and botanical leaves arranged on green linen in warm window light"
                       fill
                       priority
                       sizes="(min-width: 1024px) 38vw, (min-width: 640px) 60vw, 92vw"
-                      className="object-cover"
+                      className="scale-[1.08] object-cover"
                     />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-forest/35 via-transparent to-transparent"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Parallax>
+                  </Parallax>
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest/35 via-transparent to-transparent"
+                    aria-hidden="true"
+                  />
+                </div>
               </div>
             </Reveal>
 
-            {/* Floating badge — top left */}
-            <Parallax speed={58} className="absolute left-0 top-10 z-20 sm:-left-7">
-              <div className="glass flex items-center gap-3 rounded-2xl px-4 py-3 shadow-card">
-                <span className="grid size-10 place-items-center rounded-xl bg-forest text-cream">
-                  <ShieldCheck className="size-5" strokeWidth={1.7} aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block text-[0.6rem] font-bold uppercase tracking-[0.16em] text-moss">Madhesh&apos;s first</span>
-                  <span className="block font-display text-lg leading-tight text-forest">Skincare pharmacy</span>
-                </span>
-              </div>
-            </Parallax>
-
             {/* Rotating seal */}
-            <Parallax speed={-40} className="absolute -left-3 bottom-24 z-20 sm:-left-10">
+            <Parallax speed={-72} className="absolute -left-3 bottom-24 z-20 sm:-left-10">
               <div className="relative grid size-24 place-items-center rounded-full border border-forest/10 bg-paper shadow-card sm:size-28">
                 <svg viewBox="0 0 100 100" className="absolute inset-0 size-full animate-spin-slow" aria-hidden="true">
                   <defs>
@@ -179,38 +171,28 @@ export function Hero() {
               </div>
             </Parallax>
 
-            {/* Floating product card — bottom right */}
-            <Parallax speed={46} className="absolute -bottom-5 right-1 z-20 sm:-right-6">
-              <Link
-                href="/shop/cetaphil-moisturising-cream"
-                className="glass group flex w-[17.5rem] items-center gap-3 rounded-2xl p-2.5 pr-4 shadow-card transition hover:bg-paper"
-              >
-                <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-sand">
-                  <Image
-                    src="/images/product-cream.webp"
-                    alt="Cetaphil Moisturising Cream"
-                    fill
-                    sizes="64px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+            {/* Floating founder card — bottom right */}
+            <Parallax speed={64} className="absolute -bottom-5 right-1 z-20 sm:-right-6">
+              <div className="relative flex w-[18.5rem] items-center gap-3.5 rounded-2xl border border-brand/20 bg-white p-3 pr-5 shadow-[0_26px_55px_-26px_rgba(232,118,45,0.65)]">
+                <span
+                  aria-hidden="true"
+                  className="grid size-[4.25rem] shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-deep font-display text-[1.75rem] leading-none text-white"
+                >
+                  AT
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1 text-[0.58rem] font-bold uppercase tracking-[0.15em] text-moss">
-                    <Sparkles className="size-3 text-gold" aria-hidden="true" />
-                    Pharmacist pick
+                  <span className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brand">
+                    <Sparkles className="size-3.5 text-brand" aria-hidden="true" />
+                    {founder.role}
                   </span>
-                  <span className="mt-1 block font-display text-[1.02rem] leading-[1.08] text-forest">
-                    Cetaphil Moisturising Cream
+                  <span className="mt-1.5 block font-display text-[1.35rem] leading-none tracking-[-0.01em] text-forest">
+                    {founder.name}
                   </span>
-                  <span className="mt-1 flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-forest">NPR 2,299</span>
-                    <span className="inline-flex items-center gap-0.5 text-[0.65rem] font-bold text-clay">
-                      View
-                      <ArrowUpRight className="size-3" aria-hidden="true" />
-                    </span>
+                  <span className="mt-2 inline-flex items-center rounded-full bg-brand-soft px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-brand-deep">
+                    {founder.established}
                   </span>
                 </span>
-              </Link>
+              </div>
             </Parallax>
           </div>
         </div>

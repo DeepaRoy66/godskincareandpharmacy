@@ -6,8 +6,8 @@
   --color-moss: #2c5a48;
   --color-sage: #b9cbb5;
   --color-mist: #e3ebe0;
-  --color-cream: #f4efe4;
-  --color-paper: #fbf8f2;
+  --color-cream: #f7f2e8;
+  --color-paper: #ffffff;
   --color-sand: #e7dccb;
   --color-clay: #c4794d;
   --color-gold: #d4a35c;
@@ -16,8 +16,8 @@
   --color-brand-soft: #fff4ea;
   --color-ink: #12211c;
 
-  --font-display: var(--font-instrument), "Times New Roman", Georgia, serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --shadow-soft: 0 24px 60px -30px rgba(11, 42, 33, 0.35);
   --shadow-card: 0 1px 0 rgba(11, 42, 33, 0.04), 0 18px 40px -28px rgba(11, 42, 33, 0.3);

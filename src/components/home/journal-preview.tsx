@@ -8,7 +8,7 @@ import { journalPosts } from "@/lib/journal";
 
 export function JournalPreview() {
   return (
-    <section className="bg-cream/55 py-20 sm:py-28">
+    <section className="bg-white py-20 sm:py-28">
       <div className="container-x">
         <SectionHeading
           eyebrow="The journal"

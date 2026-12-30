@@ -40,7 +40,7 @@ const services = [
 
 export function Services() {
   return (
-    <section className="bg-cream/65 py-20 sm:py-28">
+    <section className="bg-white py-20 sm:py-28">
       <div className="container-x">
         <SectionHeading
           eyebrow="What we do"

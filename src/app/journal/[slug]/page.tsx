@@ -37,7 +37,7 @@ export default async function JournalPostPage({ params }: JournalPostPageProps) 
 
   return (
     <article>
-      <header className="border-b border-forest/8 bg-cream/55 pb-12 pt-8 sm:pb-14 sm:pt-10">
+      <header className="border-b border-forest/8 bg-white pb-12 pt-8 sm:pb-14 sm:pt-10">
         <div className="container-x">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-ink/45">
             <Link href="/" className="transition hover:text-forest">
