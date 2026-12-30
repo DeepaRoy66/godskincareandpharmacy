@@ -28,6 +28,24 @@ export function Logo({ variant = "dark", className, href = "/" }: LogoProps) {
           light && "bg-cream",
         )}
       />
+      <span className="flex flex-col leading-none">
+        <span
+          className={cn(
+            "font-display text-[1.85rem] leading-none tracking-[-0.02em]",
+            light ? "text-cream" : "text-brand",
+          )}
+        >
+          GOD
+        </span>
+        <span
+          className={cn(
+            "mt-1.5 text-[0.5rem] font-bold uppercase tracking-[0.27em]",
+            light ? "text-sage" : "text-forest/60",
+          )}
+        >
+          Skincare &amp; Pharmacy
+        </span>
+      </span>
     </Link>
   );
 }

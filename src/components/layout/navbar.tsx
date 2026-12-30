@@ -73,15 +73,15 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50">
       {/* Announcement bar */}
-      <div className="relative z-20 overflow-hidden bg-forest text-cream">
+      <div className="relative z-20 overflow-hidden bg-brand text-white">
         <div className="container-x flex h-9 items-center justify-between gap-4 text-[0.68rem] font-semibold tracking-[0.08em]">
           <p className="flex items-center gap-2 truncate">
-            <Sparkles className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
+            <Sparkles className="size-3.5 shrink-0 text-white/85" aria-hidden="true" />
             <span className="truncate">The first skincare pharmacy in Madhesh Pradesh</span>
           </p>
           <div className="hidden items-center gap-6 sm:flex">
-            <span className="text-cream/70">Free 1:1 skin consultation at all branches</span>
-            <Link href="/branches" className="inline-flex items-center gap-1.5 text-cream transition hover:text-gold">
+            <span className="text-white/80">Free 1:1 skin consultation at all branches</span>
+            <Link href="/branches" className="inline-flex items-center gap-1.5 text-white transition hover:text-white/80">
               Find a branch
               <ArrowRight className="size-3" aria-hidden="true" />
             </Link>
@@ -92,8 +92,8 @@ export function Navbar() {
       {/* Main navigation */}
       <div
         className={cn(
-          "glass relative z-10 border-x-0 border-t-0 transition-shadow duration-500",
-          scrolled ? "shadow-[0_18px_40px_-28px_rgba(11,42,33,0.45)]" : "",
+          "relative z-10 border-b border-brand/10 bg-white text-forest transition-shadow duration-500",
+          scrolled ? "shadow-[0_18px_40px_-28px_rgba(232,118,45,0.45)]" : "",
         )}
       >
         <nav aria-label="Primary" className="container-x flex h-[4.6rem] items-center justify-between gap-4">
@@ -107,7 +107,7 @@ export function Navbar() {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
                     "link-underline text-[0.82rem] font-semibold tracking-[0.01em] transition-colors",
-                    isActive(item.href) ? "text-forest" : "text-forest/60 hover:text-forest",
+                    isActive(item.href) ? "text-brand" : "text-forest/70 hover:text-brand",
                   )}
                 >
                   {item.label}
@@ -122,7 +122,7 @@ export function Navbar() {
               onClick={() => setSearchOpen((open) => !open)}
               aria-label={searchOpen ? "Close search" : "Search products"}
               aria-expanded={searchOpen}
-              className="grid size-10 place-items-center rounded-full text-forest transition hover:bg-forest/6"
+              className="grid size-10 place-items-center rounded-full text-forest transition hover:bg-brand-soft hover:text-brand"
             >
               {searchOpen ? <X className="size-[1.15rem]" aria-hidden="true" /> : <Search className="size-[1.15rem]" aria-hidden="true" />}
             </button>
@@ -131,17 +131,17 @@ export function Navbar() {
               type="button"
               onClick={openCart}
               aria-label={`Open shopping bag${hydrated && count > 0 ? `, ${count} ${count === 1 ? "item" : "items"}` : ""}`}
-              className="relative grid size-10 place-items-center rounded-full text-forest transition hover:bg-forest/6"
+              className="relative grid size-10 place-items-center rounded-full text-forest transition hover:bg-brand-soft hover:text-brand"
             >
               <ShoppingBag className="size-[1.15rem]" aria-hidden="true" />
               {hydrated && count > 0 ? (
-                <span className="absolute -right-0.5 -top-0.5 grid min-w-[1.15rem] place-items-center rounded-full bg-clay px-1 text-[0.62rem] font-bold leading-[1.15rem] text-white">
+                <span className="absolute -right-0.5 -top-0.5 grid min-w-[1.15rem] place-items-center rounded-full bg-brand px-1 text-[0.62rem] font-bold leading-[1.15rem] text-white">
                   {count > 99 ? "99+" : count}
                 </span>
               ) : null}
             </button>
 
-            <Link href="/#consultation" className="btn btn-primary btn-sm ml-1 hidden sm:inline-flex">
+            <Link href="/#consultation" className="btn btn-brand btn-sm ml-1 hidden sm:inline-flex">
               Book consultation
             </Link>
 
@@ -150,7 +150,7 @@ export function Navbar() {
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
               aria-expanded={menuOpen}
-              className="grid size-10 place-items-center rounded-full text-forest transition hover:bg-forest/6 lg:hidden"
+              className="grid size-10 place-items-center rounded-full text-forest transition hover:bg-brand-soft hover:text-brand lg:hidden"
             >
               <Menu className="size-[1.3rem]" aria-hidden="true" />
             </button>
@@ -160,15 +160,15 @@ export function Navbar() {
         {/* Search panel */}
         <div
           className={cn(
-            "absolute inset-x-0 top-full origin-top border-b border-forest/10 bg-paper/95 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            "absolute inset-x-0 top-full origin-top border-b border-brand/10 bg-white/95 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]",
             searchOpen
               ? "pointer-events-auto translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-3 opacity-0",
           )}
         >
           <div className="container-x py-7">
-            <form onSubmit={submitSearch} role="search" className="flex items-center gap-3 border-b border-forest/20 pb-3">
-              <Search className="size-5 shrink-0 text-moss" aria-hidden="true" />
+            <form onSubmit={submitSearch} role="search" className="flex items-center gap-3 border-b border-brand/20 pb-3">
+              <Search className="size-5 shrink-0 text-brand" aria-hidden="true" />
               <input
                 ref={searchInputRef}
                 type="search"
@@ -179,7 +179,7 @@ export function Navbar() {
                 tabIndex={searchOpen ? 0 : -1}
                 className="w-full bg-transparent font-display text-2xl text-forest outline-none placeholder:text-forest/30 sm:text-3xl"
               />
-              <button type="submit" className="btn btn-primary btn-sm shrink-0">
+              <button type="submit" className="btn btn-brand btn-sm shrink-0">
                 Search
               </button>
             </form>
@@ -191,7 +191,7 @@ export function Navbar() {
                   type="button"
                   tabIndex={searchOpen ? 0 : -1}
                   onClick={() => runSearch(term)}
-                  className="rounded-full border border-forest/12 px-3.5 py-1.5 text-xs font-semibold text-forest/75 transition hover:border-forest hover:bg-forest hover:text-cream"
+                  className="rounded-full border border-brand/15 px-3.5 py-1.5 text-xs font-semibold text-forest/75 transition hover:border-brand hover:bg-brand hover:text-white"
                 >
                   {term}
                 </button>
@@ -206,7 +206,7 @@ export function Navbar() {
             aria-label="Close search"
             tabIndex={-1}
             onClick={() => setSearchOpen(false)}
-            className="fixed inset-0 top-[6.85rem] -z-10 cursor-default bg-forest/25 backdrop-blur-[2px]"
+            className="fixed inset-0 top-[6.85rem] -z-10 cursor-default bg-brand/15 backdrop-blur-[2px]"
           />
         ) : null}
       </div>
@@ -214,19 +214,19 @@ export function Navbar() {
       {/* Mobile menu */}
       <div
         className={cn(
-          "fixed inset-0 z-[95] flex flex-col bg-paper transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden",
+          "fixed inset-0 z-[95] flex flex-col bg-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden",
           menuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-4 opacity-0",
         )}
         aria-hidden={!menuOpen}
       >
-        <div className="flex h-[4.6rem] shrink-0 items-center justify-between border-b border-forest/10 px-5">
+        <div className="flex h-[4.6rem] shrink-0 items-center justify-between border-b border-brand/10 bg-white px-5 text-forest">
           <Logo />
           <button
             type="button"
             onClick={() => setMenuOpen(false)}
             aria-label="Close menu"
             tabIndex={menuOpen ? 0 : -1}
-            className="grid size-11 place-items-center rounded-full border border-forest/12 text-forest transition hover:bg-forest hover:text-cream"
+            className="grid size-11 place-items-center rounded-full border border-brand/25 text-forest transition hover:bg-brand hover:text-white"
           >
             <X className="size-5" aria-hidden="true" />
           </button>
@@ -235,7 +235,7 @@ export function Navbar() {
         <div className="flex flex-1 flex-col overflow-y-auto px-5 pb-8 pt-5 sm:px-8">
           <ul className="space-y-1">
             {mainNav.map((item, index) => (
-              <li key={item.href} className="border-b border-forest/8">
+              <li key={item.href} className="border-b border-brand/10">
                 <Link
                   href={item.href}
                   tabIndex={menuOpen ? 0 : -1}
@@ -245,7 +245,7 @@ export function Navbar() {
                   <span
                     className={cn(
                       "font-display text-[2.35rem] leading-none tracking-[-0.02em]",
-                      isActive(item.href) ? "text-clay" : "text-forest",
+                      isActive(item.href) ? "text-brand" : "text-forest/60",
                     )}
                   >
                     {item.label}
@@ -257,7 +257,7 @@ export function Navbar() {
           </ul>
 
           <div className="mt-auto space-y-3 pt-8">
-            <Link href="/#consultation" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} className="btn btn-primary w-full">
+            <Link href="/#consultation" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} className="btn btn-brand w-full">
               Book a free consultation
               <ArrowRight className="icon-arrow size-4" aria-hidden="true" />
             </Link>
